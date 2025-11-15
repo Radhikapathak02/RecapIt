@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RecapIt — Automated DSA Revision Bot
 
-## Getting Started
+RecapIt is a smart, full-stack SaaS application built to solve one major problem for coders: **forgetting previously solved DSA problems**.
 
-First, run the development server:
+It automates spaced repetition for LeetCode by fetching your solved questions and sending you curated flashcards at your chosen frequency — directly via a Telegram bot.  
+Stay sharp, stay consistent, stay interview-ready.
 
+---
+
+## Key Features
+
+### Google Authentication  
+Secure login using NextAuth (Google Provider).
+
+### Automatic LeetCode Sync  
+Connects to the LeetCode GraphQL API to fetch all your solved problems and sync them into the database.
+
+### Telegram Bot Integration  
+Links your web account to your Telegram account using a **secure, one-time token**.
+
+### Automated Flashcards  
+A scheduled cron job automatically:
+- Re-syncs your latest solves  
+- Checks your revision frequency (Daily / Weekly / Never)  
+- Selects a random set of questions  
+- Sends them as formatted flashcards via Telegram  
+
+### User Dashboard  
+A clean, responsive dashboard to:
+- Set your LeetCode username  
+- Manage your revision frequency  
+- View your synced question stats  
+
+---
+
+## Tech Stack
+
+### Frontend & Backend
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS v4
+
+### Database
+- PostgreSQL (Neon)
+- Prisma ORM
+
+### Bot & Scheduler
+- Node.js
+- node-telegram-bot-api
+- node-cron
+
+### Deployment
+- Web App → Vercel  
+- Bot & Scheduler → Render (Background Workers)
+
+---
+
+## How It Works (Locally)
+
+### 1️⃣ Run the Web App
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2️⃣ Run the Telegram Bot (Listener)
+```bash
+node bot/index.js
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3️⃣ Run the Scheduler (Cron Job)
+```bash
+node bot/scheduler.js
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
